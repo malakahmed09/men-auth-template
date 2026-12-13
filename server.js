@@ -31,6 +31,9 @@ app.get('/', authCtrl.home)
 app.get('/auth/sign-up', authCtrl.signUp)
 app.post('/auth/sign-up', authCtrl.signUpForm)
 
+app.get('/auth/sign-in', authCtrl.signIn)
+app.post('/auth/sign-in', authCtrl.signInForm)
+
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"

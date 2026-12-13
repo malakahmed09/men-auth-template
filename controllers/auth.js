@@ -28,6 +28,15 @@ let signUpForm = async (req,res)=>{
     res.send(`Thanks for signing up ${user.username}`)
 }
 
+
+let signIn = (req,res)=>{
+    res.render('auth/sign-in.ejs')
+}
+
+let signInForm = async (req,res)=>{
+    res.send('Signed In')
+}
+
 module.exports = {
-    home, signUp , signUpForm
+    home, signUp , signUpForm , signIn , signInForm
 }
