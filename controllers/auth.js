@@ -8,7 +8,9 @@ let home = (req, res) => {
 }
 
 let signUp = (req, res) => {
-    res.render('auth/sign-up.ejs')
+    res.render('auth/sign-up.ejs' , {
+        title: 'Sign Up'
+    })
 }
 
 let signUpForm = async (req, res) => {
@@ -26,12 +28,14 @@ let signUpForm = async (req, res) => {
     req.body.password = hashedPassword
 
 
-    await User.create(req.body)
-    res.send(`Thanks for signing up ${User.username}`)
+    const user = await User.create(req.body)
+    res.send(`Thanks for signing up ${user.username}`)
 }
 
 let signIn = (req, res) => {
-    res.render('auth/sign-in.ejs')
+    res.render('auth/sign-in.ejs' , {
+        title: 'Sign In'
+    })
 }
 
 let signInForm = async (req, res) => {
@@ -56,6 +60,12 @@ let signInForm = async (req, res) => {
     res.redirect('/')
 }
 
+let signOut = (req, res)=>{
+    req.session.destroy();
+    res.redirect("/");
+}
+
+
 module.exports = {
-    home, signUp, signUpForm, signIn, signInForm
+    home, signUp, signUpForm, signIn, signInForm, signOut
 }
