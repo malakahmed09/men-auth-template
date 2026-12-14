@@ -28,7 +28,6 @@ let signUpForm = async (req,res)=>{
     res.send(`Thanks for signing up ${user.username}`)
 }
 
-
 let signIn = (req,res)=>{
     res.render('auth/sign-in.ejs')
 }
