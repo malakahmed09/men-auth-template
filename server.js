@@ -46,6 +46,8 @@ app.post('/auth/sign-in', authCtrl.signInForm)
 
 app.delete('/auth/sign-out', authCtrl.signOut)
 
+app.get('/dashboard' , authCtrl.showDashboard)
+
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"
