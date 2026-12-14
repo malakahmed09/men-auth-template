@@ -8,9 +8,14 @@ const mongoose = require("mongoose")
 const methodOverride = require("method-override")
 const morgan = require("morgan")
 
+const isSignedIn = require('./middleware/is-signed-in')
+const passUserToView = require('./middleware/pass-user-to-view')
 
 const authCtrl = require('./controllers/auth')
 const session = require('express-session');
+
+const { MongoStore } = require("connect-mongo");
+
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -31,8 +36,13 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         maxAge: 1000 * 60 * 60 * 24 * 7
-    }
+    }, 
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI,
+    })
 }))
+
+app.use(passUserToView);
 
 // ---------------- ROUTES ------------------- /
 
@@ -46,7 +56,7 @@ app.post('/auth/sign-in', authCtrl.signInForm)
 
 app.delete('/auth/sign-out', authCtrl.signOut)
 
-app.get('/dashboard' , authCtrl.showDashboard)
+app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

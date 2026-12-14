@@ -2,13 +2,11 @@ const User = require('../models/user')
 const bcrypt = require('bcrypt')
 
 let home = (req, res) => {
-    res.render('home.ejs' , {
-        user: req.session.user
-    })
+    res.render('home.ejs',)
 }
 
 let signUp = (req, res) => {
-    res.render('auth/sign-up.ejs' , {
+    res.render('auth/sign-up.ejs', {
         title: 'Sign Up'
     })
 }
@@ -27,13 +25,20 @@ let signUpForm = async (req, res) => {
     const hashedPassword = bcrypt.hashSync(req.body.password, 10)
     req.body.password = hashedPassword
 
+    const createdUser = await User.create(req.body)
 
-    const user = await User.create(req.body)
-    res.send(`Thanks for signing up ${user.username}`)
+       req.session.user = {
+        username: createdUser.username,
+        _id: createdUser._id
+    }
+
+    req.session.save(() => {
+        res.redirect("/");
+    });
 }
 
 let signIn = (req, res) => {
-    res.render('auth/sign-in.ejs' , {
+    res.render('auth/sign-in.ejs', {
         title: 'Sign In'
     })
 }
@@ -57,23 +62,18 @@ let signInForm = async (req, res) => {
         _id: userInDatabase._id
     }
 
-    res.redirect('/')
+    req.session.save(() => {
+        res.redirect("/");
+    });
 }
 
-let signOut = (req, res)=>{
+let signOut = (req, res) => {
     req.session.destroy();
     res.redirect("/");
 }
 
 let showDashboard = (req, res) => {
-
-    if (!req.session.user) {
-        return res.redirect('/auth/sign-in')
-    } 
-    
-    res.render('dashboard.ejs' , {
-        user: req.session.user
-    })
+    res.render('dashboard.ejs')
 }
 module.exports = {
     home, signUp, signUpForm, signIn, signInForm, signOut, showDashboard
