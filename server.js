@@ -10,6 +10,7 @@ const morgan = require("morgan")
 
 
 const authCtrl = require('./controllers/auth')
+const session = require('express-session');
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -23,6 +24,15 @@ app.use(express.urlencoded({ extended: false }))
 app.use(methodOverride("_method"))
 app.use(express.static('public'))
 app.use(morgan('dev'))
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 1000 * 60 * 60 * 24 * 7
+    }
+}))
 
 // ---------------- ROUTES ------------------- /
 

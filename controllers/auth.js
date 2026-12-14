@@ -2,7 +2,9 @@ const User = require('../models/user')
 const bcrypt = require('bcrypt')
 
 let home = (req, res) => {
-    res.render('home.ejs')
+    res.render('home.ejs' , {
+        user: req.session.user
+    })
 }
 
 let signUp = (req, res) => {
@@ -39,13 +41,19 @@ let signInForm = async (req, res) => {
     }
 
     const validPassword = bcrypt.compareSync(
-        req.body.password, 
+        req.body.password,
         userInDatabase.password
-    ) 
-    if (!validPassword){
+    )
+    if (!validPassword) {
         return res.send('Login failed. Please try again.')
     }
-    res.send('Signed In')
+
+    req.session.user = {
+        username: userInDatabase.username,
+        _id: userInDatabase._id
+    }
+
+    res.redirect('/')
 }
 
 module.exports = {
